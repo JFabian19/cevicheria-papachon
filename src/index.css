@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Yellowtail&family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* TIPOGRAFÍAS DE CEVICHERÍA PAPACHÓN */
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-title: "Montserrat", sans-serif;       /* Texto circular "CEVICHERIA RESTAURANT" */
+  --font-logo: "Pacifico", "Yellowtail", cursive;  /* "Papachón" script estilizado */
+  --font-category: "Montserrat", sans-serif;
+  --font-dish: "Poppins", sans-serif;
+  --font-slogan: "Poppins", sans-serif;
+  
+  /* COLORES DE CEVICHERÍA PAPACHÓN (Extraídos de la imagen real) */
+  --color-primary: #D4AF37;      /* Dorado brillante del logo Papachón */
+  --color-secondary: #E5C158;    /* Dorado claro para acentos y bordes */
+  --color-dark: #12161A;         /* Fondo oscuro / Negro carbón profundo */
+  --color-light: #1A1F26;        /* Tarjetas / Fondo secundario gris noche */
+  --color-white: #FFFFFF;        /* Texto blanco del logo y títulos */
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-bg: rgba(26, 31, 38, 0.85);
+  --glass-border: rgba(212, 175, 55, 0.25);
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* Custom scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Wave decoration for sections */
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.wave-icon {
+  animation: wave 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Category header underline animation */
+.category-underline {
+  position: relative;
+}
+
+.category-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: 2px;
+}
